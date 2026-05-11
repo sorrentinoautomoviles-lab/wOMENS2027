@@ -1,0 +1,219 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'PT Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 255 11% 12%;
+    --foreground: 0 0% 98%;
+    --card: 255 11% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 255 11% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 93% 47%; /* Yellow/Gold Primary */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 255 11% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 255 11% 20%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 45 100% 50%; /* Pure Gold Accent */
+    --accent-foreground: 45 100% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 255 11% 22%;
+    --input: 255 11% 22%;
+    --ring: 45 100% 50%;
+    --radius: 0.5rem;
+
+    --glass-blur: 16px;
+    --glass-opacity: 0.45;
+    --glass-sheen-opacity: 0.5;
+    --glass-tint-rgb: 45, 30, 10;
+    --glass-bg-dark: 15, 23, 42;
+  }
+}
+
+@layer components {
+  .glass-bezel {
+    background: transparent;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid transparent;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    background-image: 
+      linear-gradient(135deg, rgba(var(--glass-tint-rgb), var(--glass-opacity)), rgba(var(--glass-bg-dark), 0.65)),
+      linear-gradient(135deg, rgba(255, 255, 255, var(--glass-sheen-opacity)) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.15) 100%);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .main-title-3d {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.08em;
+    background: linear-gradient(to bottom, #fff7ed 0%, #fbbf24 50%, #f59e0b 51%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6));
+    text-shadow:
+      0 1px 0 #b45309,
+      0 2px 0 #92400e,
+      0 0 10px rgba(251, 191, 36, 0.3);
+    text-transform: uppercase;
+  }
+
+  .fire-entry-text {
+    display: inline-block;
+    animation: fire-burn 4s linear infinite;
+  }
+
+  @keyframes fire-burn {
+    0%, 100% { text-shadow: 0 0 10px #fbbf24, 0 0 20px #f59e0b; }
+    50% { text-shadow: 0 0 20px #fff, 0 -5px 15px #fbbf24, 0 -10px 30px #f59e0b; }
+  }
+
+  /* Efecto de Fuego Intenso para Estrategia */
+  .fire-text-intense {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #fff7ed;
+    text-shadow: 
+      0 0 10px #fff,
+      0 0 20px #fbbf24, 
+      0 0 40px #f59e0b, 
+      0 0 60px #ef4444,
+      0 0 100px #ef4444;
+    animation: intense-fire 0.15s ease-in-out infinite alternate;
+  }
+  
+  @keyframes intense-fire {
+    from { transform: scale(1); text-shadow: 0 0 10px #fbbf24, 0 0 20px #f59e0b, 0 0 40px #ef4444; }
+    to { transform: scale(1.08); text-shadow: 0 0 20px #fff, 0 0 30px #fbbf24, 0 0 60px #ef4444; }
+  }
+
+  /* Animación de entrada agresiva para Rubros */
+  .super-impact-reveal {
+    animation: super-impact-reveal-anim 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform-origin: center;
+  }
+
+  @keyframes super-impact-reveal-anim {
+    0% { transform: scale(15) rotate(-1440deg); opacity: 0; filter: blur(50px) brightness(15); }
+    40% { transform: scale(1.5) rotate(180deg); opacity: 1; filter: blur(0) brightness(2); }
+    70% { transform: scale(0.6) rotate(-30deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
+  }
+
+  .violent-spin-entry {
+    animation: violent-reveal-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes violent-reveal-spin {
+    0% { transform: scale(12) rotate(-1080deg); opacity: 0; filter: blur(20px); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
+  }
+
+  /* Efectos de Batalla */
+  .explosion-container {
+    @apply absolute inset-0 flex items-center justify-center z-[100] pointer-events-none;
+  }
+
+  .explosion-particle {
+    @apply absolute w-full h-full rounded-full border-[20px] opacity-0;
+    border-color: hsl(var(--primary));
+    animation: explosion-ripple 1s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+
+  .explosion-particle.violent {
+    border-color: #ef4444;
+    animation: explosion-ripple-violent 1.2s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes explosion-ripple {
+    0% { transform: scale(0.2); opacity: 1; border-width: 40px; }
+    100% { transform: scale(3); opacity: 0; border-width: 1px; }
+  }
+
+  @keyframes explosion-ripple-violent {
+    0% { transform: scale(0.1); opacity: 1; border-width: 60px; filter: blur(0); }
+    50% { opacity: 1; filter: blur(10px); }
+    100% { transform: scale(4); opacity: 0; border-width: 2px; filter: blur(20px); }
+  }
+
+  /* Efecto de Llamas Ultra-Realista Mejorado */
+  .fire-card-effect {
+    position: relative;
+    z-index: 50;
+  }
+
+  .fire-card-effect::before,
+  .fire-card-effect::after {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    background: radial-gradient(circle at center, #ff4d00 0%, #ff8800 40%, transparent 70%);
+    mix-blend-mode: screen;
+    animation: card-flicker 0.1s infinite alternate;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    filter: blur(12px);
+  }
+
+  .fire-card-effect::after {
+    inset: -5px;
+    background: radial-gradient(circle at center, #ffffff 0%, #ffcc00 30%, #ef4444 60%, transparent 80%);
+    animation: card-flicker 0.15s infinite reverse;
+    mix-blend-mode: overlay;
+    filter: blur(4px);
+  }
+
+  @keyframes card-flicker {
+    0% { opacity: 0.7; transform: scale(1.02) rotate(0.5deg); filter: brightness(1.2) blur(8px); }
+    100% { opacity: 1; transform: scale(1.08) rotate(-0.5deg); filter: brightness(1.5) blur(12px); }
+  }
+
+  .result-overlay-text {
+    @apply text-5xl md:text-8xl font-black italic tracking-tighter drop-shadow-[0_0_30px_rgba(0,0,0,1)] uppercase z-[110] text-center;
+    animation: result-reveal-spin 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    text-shadow: 4px 4px 0px rgba(0,0,0,0.8), 0 0 20px currentColor;
+  }
+
+  @keyframes result-reveal-spin {
+    0% { transform: scale(0) rotate(-720deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .coin-particle {
+    @apply absolute w-8 h-8 bg-yellow-400 rounded-full border-2 border-yellow-200 z-[150];
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.6);
+    background: radial-gradient(circle at 30% 30%, #fef3c7, #fbbf24 60%, #d97706);
+    animation: coin-toss 1.5s ease-out forwards;
+  }
+
+  @keyframes coin-toss {
+    0% { transform: translate(0, 0) rotateX(0) rotateY(0); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotateX(var(--rotX)) rotateY(var(--rotY)); opacity: 0; }
+  }
+
+  .animate-battle-card-reveal {
+    animation: card-battle-clash 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes card-battle-clash {
+    0% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes blink-red {
+    0%, 100% { border-color: rgba(220, 38, 38, 0.4); background-color: rgba(220, 38, 38, 0.05); }
+    50% { border-color: rgba(239, 68, 68, 1); background-color: rgba(239, 68, 68, 0.3); box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); }
+  }
+  .animate-blink-red {
+    animation: blink-red 1.2s infinite ease-in-out;
+  }
+}

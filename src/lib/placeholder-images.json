@@ -1,0 +1,76 @@
+{
+  "placeholderImages": [
+    {
+      "id": "player-1",
+      "description": "Image of Lyra, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-1/400/600",
+      "imageHint": "fantasy warrior"
+    },
+    {
+      "id": "player-2",
+      "description": "Image of Seraphina, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-2/400/600",
+      "imageHint": "fantasy sorceress"
+    },
+    {
+      "id": "player-3",
+      "description": "Image of Ember, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-3/400/600",
+      "imageHint": "fire mage"
+    },
+    {
+      "id": "player-4",
+      "description": "Image of Kaelen, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-4/400/600",
+      "imageHint": "elven archer"
+    },
+    {
+      "id": "player-5",
+      "description": "Image of Riona, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-5/400/600",
+      "imageHint": "celtic warrior"
+    },
+    {
+      "id": "player-6",
+      "description": "Image of Zephyra, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-6/400/600",
+      "imageHint": "wind spirit"
+    },
+    {
+      "id": "player-7",
+      "description": "Image of Astrid, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-7/400/600",
+      "imageHint": "viking shieldmaiden"
+    },
+    {
+      "id": "player-8",
+      "description": "Image of Gwen, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-8/400/600",
+      "imageHint": "royal knight"
+    },
+    {
+      "id": "player-9",
+      "description": "Image of Talia, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-9/400/600",
+      "imageHint": "forest nymph"
+    },
+    {
+      "id": "player-10",
+      "description": "Image of Faye, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-10/400/600",
+      "imageHint": "dark fairy"
+    },
+    {
+      "id": "player-11",
+      "description": "Image of Nyx, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-11/400/600",
+      "imageHint": "shadow assassin"
+    },
+    {
+      "id": "player-12",
+      "description": "Image of Cora, a fantasy warrior",
+      "imageUrl": "https://picsum.photos/seed/player-12/400/600",
+      "imageHint": "sea goddess"
+    }
+  ]
+}
