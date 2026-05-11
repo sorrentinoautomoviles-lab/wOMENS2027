@@ -1,0 +1,2 @@
+Sube tus archivos de música (.mp3, .wav) a esta carpeta. 
+Luego podrás usarlos en la aplicación llamando a la función playMusicFile('/sounds/nombre-de-tu-archivo.mp3').
