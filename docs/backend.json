@@ -1,0 +1,740 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile within the game, linking to their owned teams and general game progress. Authentication is handled externally.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The display name chosen by the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address, for contact or non-authentication purposes.",
+          "format": "email"
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "The ISO country code or emoji flag representing the user's origin."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was last updated.",
+          "format": "date-time"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Indicates if the user's account is administratively disabled."
+        },
+        "language": {
+          "type": "string",
+          "description": "User's preferred language code (es, en, pt)."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CommunityMessage",
+      "type": "object",
+      "description": "A public message posted by a user to the community wall.",
+      "properties": {
+        "id": { "type": "string" },
+        "userProfileId": { "type": "string" },
+        "username": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "text": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userProfileId", "username", "text", "createdAt"]
+    },
+    "Jugadora": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Jugadora",
+      "type": "object",
+      "description": "Represents a fantasy player card ('jugadora') with unique stats and characteristics. These can be rookie players available for recruitment or part of a player's team.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Jugadora entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the jugadora."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the jugadora's card image.",
+          "format": "uri"
+        },
+        "age": {
+          "type": "number",
+          "description": "Age of the jugadora."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country of origin for the jugadora."
+        },
+        "playerClass": {
+          "type": "string",
+          "description": "Classification of the jugadora.",
+          "enum": [
+            "cisgenero",
+            "trans",
+            "fitness_girl",
+            "famosa",
+            "otra"
+          ]
+        },
+        "cost": {
+          "type": "number",
+          "description": "Cost to recruit or trade the jugadora."
+        },
+        "heightCm": {
+          "type": "number",
+          "description": "Height of the jugadora in centimeters."
+        },
+        "teamId": {
+          "type": "string",
+          "description": "The ID of the team that currently owns this jugadora. Null if they are a free agent/rookie."
+        },
+        "backstory": {
+          "type": "string",
+          "description": "AI-generated descriptive flavor text or backstory for the jugadora."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Player's attribute scores, which can be simple numbers or objects with sub-stats.",
+          "properties": {
+            "muscleTone": {
+              "type": "object",
+              "description": "General muscle definition scores.",
+              "properties": {
+                "abdomen": {
+                  "type": "number",
+                  "description": "Abdominal muscle definition score (1-4)."
+                },
+                "brazos": {
+                  "type": "number",
+                  "description": "Arm muscle definition score (1-3)."
+                },
+                "piernas": {
+                  "type": "number",
+                  "description": "Leg muscle definition score (1-3)."
+                }
+              },
+              "required": [
+                "abdomen",
+                "brazos",
+                "piernas"
+              ]
+            },
+            "glutes": {
+              "type": "object",
+              "description": "Gluteal muscle scores.",
+              "properties": {
+                "tamaño": {
+                  "type": "number",
+                  "description": "Glute size score (1-4)."
+                },
+                "forma": {
+                  "type": "number",
+                  "description": "Glute shape score (1-3)."
+                },
+                "tonicidad": {
+                  "type": "number",
+                  "description": "Glute tonality score (1-3)."
+                }
+              },
+              "required": [
+                "tamaño",
+                "forma",
+                "tonicidad"
+              ]
+            },
+            "face": {
+              "type": "number",
+              "description": "Facial aesthetic score (1-10)."
+            },
+            "height": {
+              "type": "number",
+              "description": "Calculated height score (1-10)."
+            },
+            "bustSize": {
+              "type": "number",
+              "description": "Specific bust size score (1-10)."
+            },
+            "bustGeneral": {
+              "type": "object",
+              "description": "General bust characteristic scores.",
+              "properties": {
+                "tamaño": {
+                  "type": "number",
+                  "description": "General bust size score (1-6)."
+                },
+                "forma": {
+                  "type": "number",
+                  "description": "General bust shape score (1-4)."
+                }
+              },
+              "required": [
+                "tamaño",
+                "forma"
+              ]
+            },
+            "extremeCurves": {
+              "type": "object",
+              "description": "Body curve scores.",
+              "properties": {
+                "ancho_de_caderas": {
+                  "type": "number",
+                  "description": "Hip width score (1-4)."
+                },
+                "tamaño_de_cintura": {
+                  "type": "number",
+                  "description": "Waist size score (1-3)."
+                },
+                "tren_superior": {
+                  "type": "number",
+                  "description": "Upper body score (1-3)."
+                }
+              },
+              "required": [
+                "ancho_de_caderas",
+                "tamaño_de_cintura",
+                "tren_superior"
+              ]
+            },
+            "femininity": {
+              "type": "number",
+              "description": "Femininity score (1-6)."
+            },
+            "piernas": {
+              "type": "object",
+              "description": "Leg characteristic scores.",
+              "properties": {
+                "largo": {
+                  "type": "number",
+                  "description": "Leg length score (1-3)."
+                },
+                "tonicidad": {
+                  "type": "number",
+                  "description": "Leg tonality score (1-4)."
+                },
+                "forma": {
+                  "type": "number",
+                  "description": "Leg shape score (1-3)."
+                }
+              },
+              "required": [
+                "largo",
+                "tonicidad",
+                "forma"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "imageUrl",
+        "age",
+        "country",
+        "playerClass",
+        "cost",
+        "heightCm",
+        "stats"
+      ]
+    },
+    "Team": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Team",
+      "type": "object",
+      "description": "Represents a player's strategic team, comprising 10 jugadoras (5 starters, 5 substitutes), and their virtual currency balance.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Team entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The custom name given to the team by the user."
+        },
+        "description": {
+          "type": "string",
+          "description": "User comment about team philosophy and player preferences."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Data URI of the team's logo.",
+          "format": "uri"
+        },
+        "category": {
+          "type": "string",
+          "description": "The competition category of the team (e.g., 'oro', 'plata', 'bronce', 'A', 'B', 'C', 'D')."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who owns this team. (Relationship: UserProfile 1:N Team)"
+        },
+        "virtualCurrency": {
+          "type": "number",
+          "description": "The amount of virtual currency ('money') available to this team for recruiting or other expenses."
+        },
+        "isGeneric": {
+          "type": "boolean",
+          "description": "Flag for academy/generic teams used in practice mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the team was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the team was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "userProfileId",
+        "virtualCurrency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamRosterEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TeamRosterEntry",
+      "type": "object",
+      "description": "An intermediary entity defining a specific Jugadora's inclusion in a Team, specifying its role (starter/substitute) and strategic position.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TeamRosterEntry entity."
+        },
+        "teamId": {
+          "type": "string",
+          "description": "Reference to the Team this roster entry belongs to. (Relationship: Team 1:N TeamRosterEntry)"
+        },
+        "jugadoraId": {
+          "type": "string",
+          "description": "Reference to the Jugadora included in this roster entry. (Relationship: Jugadora 1:N TeamRosterEntry)"
+        },
+        "isStarter": {
+          "type": "boolean",
+          "description": "Indicates if the jugadora is a starter (true) or a substitute (false) for the team."
+        },
+        "rosterPosition": {
+          "type": "number",
+          "description": "The strategic position of the jugadora within the team's roster (e.g., 1-5 for starters, 6-10 for substitutes, or 1-10 overall for specific ordering)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when this roster entry was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teamId",
+        "jugadoraId",
+        "isStarter",
+        "rosterPosition",
+        "createdAt"
+      ]
+    },
+    "GameSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GameSession",
+      "type": "object",
+      "description": "Manages an online multiplayer game session, including participants, status, and overall scores.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GameSession entity."
+        },
+        "sessionCode": {
+          "type": "string",
+          "description": "A short, user-friendly code that players can use to join the session."
+        },
+        "hostUserProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the player who created (hosted) this game session. (Relationship: UserProfile 1:N GameSession)"
+        },
+        "hostUsername": {
+          "type": "string",
+          "description": "Denormalized username of the game's host for easy display in lists."
+        },
+        "hostCountryCode": {
+          "type": "string",
+          "description": "Denormalized country code of the game's host."
+        },
+        "playerProfileIds": {
+          "type": "array",
+          "description": "References to the UserProfiles of all players currently participating or invited to the session. (Relationship: UserProfile N:N GameSession)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the game session (e.g., 'waiting', 'strategy', 'battle', 'completed', 'cancelled').",
+          "enum": [
+            "waiting",
+            "strategy",
+            "battle",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "isSimpleGame": { "type": "boolean" },
+        "minPlayers": {
+          "type": "number",
+          "description": "The minimum number of players required for this session."
+        },
+        "maxPlayers": {
+          "type": "number",
+          "description": "The maximum number of players allowed in this session."
+        },
+        "currentRound": {
+          "type": "number",
+          "description": "The current round number if the game is in progress."
+        },
+        "numberOfRounds": {
+          "type": "number",
+          "description": "The configured total number of rounds for the game session."
+        },
+        "playerStates": {
+          "type": "object",
+          "description": "Map of player UIDs to their current state in the game.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "number"
+              },
+              "isReady": {
+                "type": "boolean"
+              },
+              "starters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "team": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "countryCode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "score",
+              "isReady",
+              "starters",
+              "team"
+            ]
+          }
+        },
+        "currentBattle": {
+          "description": "The details of the current battle round.",
+          "oneOf": [
+            {
+              "$ref": "#/backend/entities/GameRoundBattle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "winningUserProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the player who won the session, if completed. (Relationship: UserProfile 1:N GameSession)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the game session was created.",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "description": "Timestamp when the game session officially started.",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Timestamp when the game session officially ended.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sessionCode",
+        "hostUserProfileId",
+        "hostUsername",
+        "playerProfileIds",
+        "status",
+        "minPlayers",
+        "maxPlayers",
+        "createdAt",
+        "currentRound",
+        "numberOfRounds",
+        "playerStates"
+      ]
+    },
+    "GameRoundBattle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GameRoundBattle",
+      "type": "object",
+      "description": "Records the details of a single battle within a game session, including participating jugadoras, selected stat, and outcome.",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "description": "JSON Schema Draft-07 reference.",
+          "format": "uri"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GameRoundBattle entity."
+        },
+        "gameSessionId": {
+          "type": "string",
+          "description": "Reference to the GameSession this battle belongs to. (Relationship: GameSession 1:N GameRoundBattle)"
+        },
+        "roundNumber": {
+          "type": "number",
+          "description": "The sequential number of this battle within its game session."
+        },
+        "attackingPlayerProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the player whose jugadora initiated or was chosen first in this battle. (Relationship: UserProfile 1:N GameRoundBattle)"
+        },
+        "defendingPlayerProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the player whose jugadora was chosen to oppose in this battle. (Relationship: UserProfile 1:N GameRoundBattle)"
+        },
+        "attackingJugadoraId": {
+          "type": "string",
+          "description": "Reference to the Jugadora card used by the attacking player in this battle. (Relationship: Jugadora 1:N GameRoundBattle)"
+        },
+        "defendingJugadoraId": {
+          "type": "string",
+          "description": "Reference to the Jugadora card used by the defending player in this battle. (Relationship: Jugadora 1:N GameRoundBattle)"
+        },
+        "statCategorySelected": {
+          "type": "string",
+          "description": "The name of the stat category (rubro) randomly selected for this battle (e.g., 'glutes', 'overall')."
+        },
+        "attackingJugadoraStatValue": {
+          "type": "number",
+          "description": "The value of the selected stat for the attacking jugadora in this battle."
+        },
+        "defendingJugadoraStatValue": {
+          "type": "number",
+          "description": "The value of the selected stat for the defending jugadora in this battle."
+        },
+        "roundWinnerPlayerProfileId": {
+          "type": "string",
+          "description": "Reference to the UserProfile of the player who won this specific round/battle. Can be 'draw'."
+        },
+        "pointsAwardedToWinner": {
+          "type": "number",
+          "description": "The points awarded to the winner of this round (2 for a win, 1 for a draw)."
+        },
+        "battleTimestamp": {
+          "type": "string",
+          "description": "Timestamp when this battle occurred.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "gameSessionId",
+        "roundNumber",
+        "attackingPlayerProfileId",
+        "defendingPlayerProfileId",
+        "attackingJugadoraId",
+        "defendingJugadoraId",
+        "statCategorySelected",
+        "attackingJugadoraStatValue",
+        "defendingJugadoraStatValue",
+        "pointsAwardedToWinner",
+        "battleTimestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/user_profiles/{userProfileId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores individual user profiles. This collection is private to each user. Authorization is path-based; only the authenticated user can read/write their own profile.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier of the user, typically matching Firebase Authentication's UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/community_messages/{messageId}",
+        "definition": {
+          "entityName": "CommunityMessage",
+          "schema": { "$ref": "#/backend/entities/CommunityMessage" },
+          "description": "Public community messages wall.",
+          "params": [
+            { "name": "messageId", "description": "Unique ID for the message." }
+          ]
+        }
+      },
+      {
+        "path": "/jugadoras_rookies/{jugadoraId}",
+        "definition": {
+          "entityName": "Jugadora",
+          "schema": {
+            "$ref": "#/backend/entities/Jugadora"
+          },
+          "description": "A centralized database of all players. Players can be recruited if their `teamId` is null. All authenticated users can read this collection. Write access is restricted to administrators only.",
+          "params": [
+            {
+              "name": "jugadoraId",
+              "description": "The unique identifier for a Jugadora card."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/user_profiles/{userProfileId}/teams/{teamId}",
+        "definition": {
+          "entityName": "Team",
+          "schema": {
+            "$ref": "#/backend/entities/Team"
+          },
+          "description": "Stores individual teams owned by a specific user. This is a subcollection of the user's profile, reinforcing path-based ownership. Includes denormalized 'userProfileId' to enable simple and robust security rules based on the path.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier of the user who owns this team."
+            },
+            {
+              "name": "teamId",
+              "description": "The unique identifier for a user's team."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/user_profiles/{userProfileId}/teams/{teamId}/roster_entries/{rosterEntryId}",
+        "definition": {
+          "entityName": "TeamRosterEntry",
+          "schema": {
+            "$ref": "#/backend/entities/TeamRosterEntry"
+          },
+          "description": "Details a specific Jugadora's inclusion in a Team, its role (starter/substitute), and strategic position. Nested under the specific team and user profile, ensuring strict path-based ownership. Includes denormalized 'teamId' and 'userProfileId' (via path) for authorization independence.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier of the user who owns the parent team."
+            },
+            {
+              "name": "teamId",
+              "description": "The unique identifier of the parent team."
+            },
+            {
+              "name": "rosterEntryId",
+              "description": "The unique identifier for a roster entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/game_sessions/{gameSessionId}",
+        "definition": {
+          "entityName": "GameSession",
+          "schema": {
+            "$ref": "#/backend/entities/GameSession"
+          },
+          "description": "Manages an online multiplayer game session. This collection is collaborative; access is granted to the host and all participating players. Documents include 'hostUserProfileId' and 'playerProfileIds' array for direct authorization checks, supporting Authorization Independence.",
+          "params": [
+            {
+              "name": "gameSessionId",
+              "description": "The unique identifier for a game session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/standard_teams/{teamId}",
+        "definition": {
+            "entityName": "Team",
+            "schema": { "$ref": "#/backend/entities/Team" },
+            "description": "Standard school teams for simple/practice mode.",
+            "params": [
+                { "name": "teamId", "description": "ID of the standard team." }
+            ]
+        }
+      }
+    ]
+  }
+}
